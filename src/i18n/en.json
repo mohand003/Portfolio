@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "title": "Mohanad Mohammed Mostafa | Frontend developer, web and mobile",
+    "skip": "Skip to content"
+  },
+  "nav": {
+    "projects": "Projects",
+    "experience": "Experience",
+    "skills": "Skills",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close menu",
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode",
+    "brand": "Mohanad"
+  },
+  "hero": {
+    "name": "Mohanad Mohammed Mostafa",
+    "role": "Frontend developer, web and mobile",
+    "text": "I’m a mobile developer at QNBeyond Plus, working on a digital bank called EZBank in React Native. I also build websites and dashboards with Angular and React, including admin systems for companies in Ghana and the UK.",
+    "work": "See my projects",
+    "cv": "Download CV",
+    "location": "Maadi, Cairo",
+    "availability": "Open to full-time, part-time and freelance work",
+    "photo": "Portrait of Mohanad Mohammed Mostafa"
+  },
+  "projects": {
+    "title": "Projects",
+    "apps": "Apps and dashboards",
+    "sites": "Websites you can try",
+    "live": "Open website",
+    "code": "View code",
+    "screenshot": "Screenshot of {{name}}",
+    "items": {
+      "heroes": {
+        "name": "My Muslim Heroes",
+        "type": "Mobile app and web dashboard",
+        "date": "June 2026",
+        "points": [
+          "A React Native app with Islamic quizzes, games and levels that get harder as players earn points.",
+          "An educational mode for learning outside the competition.",
+          "A React dashboard where the team manages every quiz, story and piece of app content."
+        ]
+      },
+      "luton": {
+        "name": "Luton Engineering",
+        "type": "Web dashboard and mobile app, Ghana",
+        "date": "October 2025",
+        "points": [
+          "A React dashboard for warehouses, orders and transfers between warehouses, with roles and permissions.",
+          "An Expo mobile app that gives selected staff the same tools away from their desks.",
+          "A public landing page for the company."
+        ]
+      },
+      "his": {
+        "name": "Home Information Systems",
+        "type": "Web dashboard, UK",
+        "date": "December 2025",
+        "points": [
+          "A React dashboard for managing warehouses, products, categories, companies and clients.",
+          "Sign-in with roles and permissions, so each person sees only what they need."
+        ]
+      },
+      "msh": {
+        "name": "MSH Suits",
+        "type": "Online store",
+        "date": "November 2025",
+        "text": "A women’s suits store with a cart, order management, Arabic and English, and dark mode. Includes an admin dashboard for orders, products and promo codes."
+      },
+      "evolution": {
+        "name": "UI Evolution",
+        "type": "Graduation project, grade A+",
+        "date": "2025",
+        "text": "The complete frontend for an AI tool that generates user interfaces, with accounts and 3D visuals. I led the frontend architecture."
+      },
+      "nile": {
+        "name": "Nile Mart",
+        "type": "Online store",
+        "date": "February 2025",
+        "text": "A shop with accounts, search and filters, favorites and a cart."
+      },
+      "super": {
+        "name": "Super Mart",
+        "type": "Supermarket website",
+        "date": "May to June 2025",
+        "text": "A grocery shop with offers, plus an admin area for running the store."
+      }
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "education": "Education",
+    "items": {
+      "qnbeyond": {
+        "role": "Mobile developer, React Native",
+        "place": "QNBeyond Plus",
+        "date": "April 2026 to present",
+        "text": "I work on EZBank, a digital bank, building its mobile app with React Native."
+      },
+      "adaplo": {
+        "role": "Frontend developer",
+        "place": "Adaplo",
+        "date": "Sept 2025 to April 2026",
+        "text": "I developed and maintained responsive web and mobile apps with React, React Native and Expo, working with other teams to turn UI designs into TypeScript."
+      },
+      "saiket": {
+        "role": "Frontend intern",
+        "place": "Saiket Systems",
+        "date": "June to July 2025",
+        "text": "A one-month internship where I delivered six frontend tasks on schedule, using HTML, CSS and JavaScript."
+      },
+      "zagazig": {
+        "role": "Bachelor of Computer Science",
+        "place": "Faculty of Computers and Information, Zagazig University",
+        "date": "2021 to 2025",
+        "text": "Data structures, algorithms, C++ and object-oriented programming."
+      },
+      "route": {
+        "role": "Frontend course",
+        "place": "Route Academy, Maadi",
+        "date": "Sept 2024 to Feb 2025",
+        "text": "In-person training in HTML, CSS, JavaScript, Bootstrap, jQuery, Tailwind and Angular, built around real projects."
+      }
+    }
+  },
+  "skills": {
+    "title": "Skills",
+    "web": "Web",
+    "mobile": "Mobile",
+    "styling": "Styling",
+    "data": "Data and backend",
+    "languages": "Languages",
+    "languageList": "Arabic, English"
+  },
+  "contact": {
+    "title": "Contact",
+    "text": "Tell me about the role or the project. You can use the form, or reach me directly.",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "name": "Name",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Your message was sent. Thank you, I’ll reply by email.",
+    "error": "Your message wasn’t sent. Try again, or email me at eng.mohanadmohammedmm@gmail.com.",
+    "nameRequired": "Enter your name",
+    "emailRequired": "Enter an email address, like name@example.com",
+    "subjectRequired": "Enter a subject",
+    "messageRequired": "Enter your message"
+  },
+  "footer": {
+    "top": "Back to top"
+  },
+  "color": {
+    "label": "Color theme",
+    "blue": "Blue",
+    "red": "Red",
+    "green": "Green",
+    "purple": "Purple"
+  }
+}

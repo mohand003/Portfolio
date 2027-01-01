@@ -1,48 +1,52 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root'
-})
+export const COLORS = ['blue', 'red', 'green', 'purple'] as const;
+export type Color = (typeof COLORS)[number];
+
+@Injectable({ providedIn: 'root' })
 export class ThemeService {
-  private darkTheme = new BehaviorSubject<boolean>(false);
-  darkTheme$ = this.darkTheme.asObservable();
+  private readonly root = document.documentElement;
+
+  /** index.html sets the first theme before paint, so read it from there. */
+  readonly isDark = signal(this.root.dataset['theme'] === 'dark');
+  readonly color = signal<Color>((this.root.dataset['color'] as Color) ?? 'blue');
 
   constructor() {
-    // Check if user prefers dark theme
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const savedTheme = localStorage.getItem('theme');
-    
-    let isDark = false;
-    if (savedTheme) {
-      isDark = savedTheme === 'dark';
-    } else {
-      isDark = prefersDark;
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+      if (!localStorage.getItem('theme')) this.applyDark(event.matches);
+    });
+  }
+
+  toggleDark(event: MouseEvent): void {
+    const isDark = !this.isDark();
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    this.spreadFrom(event, () => this.applyDark(isDark));
+  }
+
+  setColor(color: Color, event: MouseEvent): void {
+    if (color === this.color()) return;
+    localStorage.setItem('color', color);
+    this.spreadFrom(event, () => {
+      this.color.set(color);
+      this.root.dataset['color'] = color;
+    });
+  }
+
+  private applyDark(isDark: boolean): void {
+    this.isDark.set(isDark);
+    this.root.dataset['theme'] = isDark ? 'dark' : 'light';
+  }
+
+  /** The new colors spread across the page from the button that was pressed. */
+  private spreadFrom(event: MouseEvent, change: () => void): void {
+    const doc = document as Document & { startViewTransition?: (update: () => void) => unknown };
+    if (!doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      change();
+      return;
     }
-    
-    this.darkTheme.next(isDark);
-    this.applyTheme(isDark);
-  }
-
-  isDarkTheme(): boolean {
-    return this.darkTheme.value;
-  }
-
-  toggleTheme(): void {
-    const newTheme = !this.darkTheme.value;
-    this.darkTheme.next(newTheme);
-    localStorage.setItem('theme', newTheme ? 'dark' : 'light');
-    this.applyTheme(newTheme);
-  }
-
-  private applyTheme(isDark: boolean): void {
-    const htmlElement = document.documentElement;
-    if (isDark) {
-      htmlElement.classList.remove('light-theme');
-      htmlElement.classList.add('dark-theme');
-    } else {
-      htmlElement.classList.remove('dark-theme');
-      htmlElement.classList.add('light-theme');
-    }
+    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    this.root.style.setProperty('--spread-x', `${box.left + box.width / 2}px`);
+    this.root.style.setProperty('--spread-y', `${box.top + box.height / 2}px`);
+    doc.startViewTransition(change);
   }
 }

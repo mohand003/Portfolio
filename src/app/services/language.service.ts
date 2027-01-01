@@ -1,45 +1,33 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, inject, signal } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { TranslateService } from '@ngx-translate/core';
 
-@Injectable({
-  providedIn: 'root'
-})
+export type Language = 'en' | 'ar';
+
+@Injectable({ providedIn: 'root' })
 export class LanguageService {
-  private currentLanguage = new BehaviorSubject<string>('en');
-  currentLanguage$ = this.currentLanguage.asObservable();
+  private readonly translate = inject(TranslateService);
+  private readonly title = inject(Title);
+
+  /** index.html sets the first language before paint, so read it from there. */
+  readonly current = signal<Language>(document.documentElement.lang === 'ar' ? 'ar' : 'en');
 
   constructor() {
-    // Check for saved language preference
-    const savedLanguage = localStorage.getItem('language');
-    if (savedLanguage && (savedLanguage === 'en' || savedLanguage === 'ar')) {
-      this.setLanguage(savedLanguage);
-    } else {
-      // Default to browser language or English
-      const browserLang = navigator.language.split('-')[0];
-      this.setLanguage(browserLang === 'ar' ? 'ar' : 'en');
-    }
+    this.apply(this.current());
   }
 
-  getCurrentLanguage(): string {
-    return this.currentLanguage.value;
+  toggle(): void {
+    const next: Language = this.current() === 'en' ? 'ar' : 'en';
+    this.current.set(next);
+    localStorage.setItem('language', next);
+    this.apply(next);
   }
 
-  setLanguage(lang: 'en' | 'ar'): void {
-    this.currentLanguage.next(lang);
-    localStorage.setItem('language', lang);
-    
-    // Update document direction and language
-    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    document.documentElement.setAttribute('lang', lang);
-  }
-
-  toggleLanguage(): void {
-    const newLang = this.currentLanguage.value === 'en' ? 'ar' : 'en';
-    this.setLanguage(newLang);
-  }
-
-  isRTL(): boolean {
-    return this.currentLanguage.value === 'ar';
+  private apply(language: Language): void {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    this.translate.use(language).subscribe(() => {
+      this.title.setTitle(this.translate.instant('meta.title'));
+    });
   }
 }
-
