@@ -48,6 +48,7 @@
           },
           "options": {
             "assets": [
+              "src/favicon.ico",
               "src/assets"
             ],
             "index": "src/index.html",
