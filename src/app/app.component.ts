@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, afterNextRender, inject } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { ContactComponent } from './components/contact.component';
 import { ExperienceComponent } from './components/experience.component';
@@ -7,6 +7,7 @@ import { HeaderComponent } from './components/header.component';
 import { HeroComponent } from './components/hero.component';
 import { ProjectsComponent } from './components/projects.component';
 import { SkillsComponent } from './components/skills.component';
+import { MotionService } from './services/motion.service';
 
 @Component({
   selector: 'app-root',
@@ -34,4 +35,9 @@ import { SkillsComponent } from './components/skills.component';
     <app-footer />
   `,
 })
-export class AppComponent {}
+export class AppComponent {
+  constructor() {
+    const motion = inject(MotionService);
+    afterNextRender(() => motion.start());
+  }
+}

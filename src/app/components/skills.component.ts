@@ -13,7 +13,7 @@ import { TranslateModule } from '@ngx-translate/core';
           <div [class]="'tile reveal ' + group.id">
             <h3>{{ 'skills.' + group.id | translate }}</h3>
             <ul>
-              @for (item of group.items; track item) { <li><bdi>{{ item }}</bdi></li> }
+              @for (item of group.items; track item) { <li [style.--i]="$index"><bdi>{{ item }}</bdi></li> }
             </ul>
           </div>
         }
@@ -30,6 +30,10 @@ import { TranslateModule } from '@ngx-translate/core';
     .data { grid-column: span 4; background: var(--third); }
     h3 { font-size: 1.25rem; }
     ul { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 20px 0 0; padding: 0; list-style: none; font: 700 clamp(1.25rem, 1rem + 1vw, 1.875rem) / 1.35 var(--display); letter-spacing: -0.02em; }
+    .seen li { animation: pop-in 0.55s calc(0.25s + var(--i) * 0.07s) var(--spring) backwards; }
+    li { transition: translate 0.25s var(--spring); }
+    li:hover { translate: 0 -5px; }
+    @keyframes pop-in { from { opacity: 0; scale: 0.4; } }
     .languages { margin-block-start: 24px; }
     @media (max-width: 720px) { .tile, .web, .data { grid-column: 1 / -1; } .grid { gap: 16px; } }
   `,

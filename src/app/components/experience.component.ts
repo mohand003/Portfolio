@@ -29,6 +29,10 @@ import { TranslateModule } from '@ngx-translate/core';
     article { position: relative; margin-block-start: 32px; padding-inline-start: 44px; }
     article::before { content: ''; position: absolute; inset-block-start: 4px; inset-inline-start: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); box-shadow: inset 0 0 0 6px var(--pop); }
     article:not(:last-child)::after { content: ''; position: absolute; inset-block: 34px -28px; inset-inline-start: 10px; width: 2px; background: var(--line); }
+    .seen::before { animation: dot 0.7s 0.2s var(--spring) backwards; }
+    .seen::after { transform-origin: 50% 0; animation: grow 0.9s 0.4s ease-out backwards; }
+    @keyframes dot { from { scale: 0; } }
+    @keyframes grow { from { scale: 1 0; } }
     h3 { font-size: 1.375rem; line-height: 1.25; }
     .place { margin-block-start: 4px; font-weight: 600; color: var(--link); }
     .muted { color: var(--muted); }

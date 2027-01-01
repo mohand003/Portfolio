@@ -33,7 +33,7 @@ interface Website {
               <ul class="points">
                 @for (point of $any('projects.items.' + app.id + '.points' | translate); track point) { <li>{{ point }}</li> }
               </ul>
-              <ul class="tech">@for (name of app.tech; track name) { <li>{{ name }}</li> }</ul>
+              <ul class="tech">@for (name of app.tech; track name) { <li [style.--i]="$index">{{ name }}</li> }</ul>
             </div>
             <div class="art" aria-hidden="true">
               @switch (app.id) {
@@ -42,7 +42,7 @@ interface Website {
                   <div class="card"><b></b><i></i><i></i></div>
                 }
                 @case ('heroes') {
-                  <div class="phone back"><i></i><i></i><i></i><i></i></div>
+                  <div class="phone back"><i style="--i: 0"></i><i style="--i: 1"></i><i style="--i: 2"></i><i style="--i: 3"></i></div>
                   <div class="phone"><img src="https://res.cloudinary.com/df9rcxvpg/image/upload/v1774437826/MMH-Background.png" width="483" height="469" loading="lazy" alt="" /></div>
                 }
                 @case ('luton') {
@@ -80,7 +80,7 @@ interface Website {
             <p class="type">{{ 'projects.items.' + site.id + '.type' | translate }}</p>
             <p class="muted">{{ 'projects.items.' + site.id + '.date' | translate }}</p>
             <p class="about">{{ 'projects.items.' + site.id + '.text' | translate }}</p>
-            <ul class="tech">@for (item of site.tech; track item) { <li>{{ item }}</li> }</ul>
+            <ul class="tech">@for (item of site.tech; track item) { <li [style.--i]="$index">{{ item }}</li> }</ul>
             <p class="links">
               <a class="button primary" [href]="site.live" target="_blank" rel="noopener" [attr.aria-label]="('projects.live' | translate) + ': ' + name">{{ 'projects.live' | translate }}</a>
               @if (site.code) {
@@ -130,7 +130,23 @@ interface Website {
     .back i:nth-child(3) { background: #fff; }
     .heroes:hover .phone { rotate: 2deg; translate: 0 -10px; }
     .heroes:hover .back { rotate: -12deg; }
-    .box { animation: move 4s 3 var(--spring) both; }
+    .tech li { transition: background-color 0.2s, color 0.2s; }
+    .seen .tech li { animation: pop-in 0.5s var(--spring) backwards; animation-delay: calc(0.4s + var(--i) * 0.09s); }
+    .seen .card { animation: deal 1s 0.25s var(--spring) backwards; }
+    .seen .phone { animation: phone-up 1s 0.35s var(--spring) backwards; }
+    .seen .back { animation-delay: 0.2s; }
+    .seen .back i { animation: pop-in 0.5s calc(0.6s + var(--i) * 0.12s) var(--spring) backwards; }
+    .his svg rect { transform-box: fill-box; transform-origin: 50% 100%; }
+    .his.seen svg rect { animation: drop 0.6s var(--spring) backwards; animation-delay: 0.5s; }
+    .his.seen g:nth-of-type(3) rect { animation-delay: 0.65s; }
+    .his.seen g:nth-of-type(4) rect { animation-delay: 0.8s; }
+    .luton.seen .box { animation: move 4s 0.6s 3 var(--spring) both; }
+    .seen .browser { animation: slide-up 0.9s 0.25s var(--spring) backwards; }
+    @keyframes deal { from { rotate: 0deg; translate: 0 180px; opacity: 0; } }
+    @keyframes phone-up { from { rotate: 0deg; translate: 0 320px; } }
+    @keyframes drop { from { opacity: 0; transform: translateY(-60px); } }
+    @keyframes slide-up { from { translate: 0 60%; } }
+    @keyframes pop-in { from { opacity: 0; scale: 0.4; } }
     @keyframes move { 0%, 15% { translate: 0; } 80%, 100% { translate: 64px; } }
 
     .sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 32px; }

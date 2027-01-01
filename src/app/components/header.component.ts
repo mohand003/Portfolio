@@ -68,7 +68,8 @@ import { LogoComponent } from './logo.component';
     .brand { display: flex; align-items: center; gap: 12px; font: 800 1.375rem/1.3 var(--display); color: var(--text); text-decoration: none; margin-inline-end: auto; }
     nav { display: flex; gap: 28px; }
     nav a { color: var(--text); font-weight: 500; text-decoration: none; padding-block: 10px; }
-    nav a:hover { color: var(--link); }
+    nav a { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 2px no-repeat; transition: background-size 0.3s, color 0.2s; }
+    nav a:hover { color: var(--link); background-size: 100% 2px; }
     .controls { display: flex; align-items: center; gap: 4px; }
     .controls > button { min-height: 44px; border: 0; border-radius: 22px; background: none; color: var(--text); cursor: pointer; }
     .controls > button:hover { background: var(--surface); }
