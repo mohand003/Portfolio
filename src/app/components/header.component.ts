@@ -3,15 +3,16 @@ import { TranslateModule } from '@ngx-translate/core';
 import { LanguageService } from '../services/language.service';
 import { ThemeService } from '../services/theme.service';
 import { ColorPickerComponent } from './color-picker.component';
+import { LogoComponent } from './logo.component';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [TranslateModule, ColorPickerComponent],
+  imports: [TranslateModule, ColorPickerComponent, LogoComponent],
   template: `
     <header>
       <div class="container bar">
-        <a class="brand" href="#main" (click)="menuOpen.set(false)">{{ 'nav.brand' | translate }}</a>
+        <a class="brand" href="#main" (click)="menuOpen.set(false)"><app-logo />{{ 'nav.brand' | translate }}</a>
 
         <nav id="site-nav" [class.open]="menuOpen()">
           @for (link of links; track link) {
@@ -64,7 +65,7 @@ import { ColorPickerComponent } from './color-picker.component';
     :host { position: sticky; top: 0; z-index: 10; display: block; }
     header { background: var(--bg); }
     .bar { display: flex; align-items: center; gap: 24px; min-height: 76px; }
-    .brand { font: 800 1.375rem/1.3 var(--display); color: var(--text); text-decoration: none; margin-inline-end: auto; }
+    .brand { display: flex; align-items: center; gap: 12px; font: 800 1.375rem/1.3 var(--display); color: var(--text); text-decoration: none; margin-inline-end: auto; }
     nav { display: flex; gap: 28px; }
     nav a { color: var(--text); font-weight: 500; text-decoration: none; padding-block: 10px; }
     nav a:hover { color: var(--link); }

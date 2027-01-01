@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 
 interface App {
-  id: 'heroes' | 'luton' | 'his';
+  id: 'ezbank' | 'heroes' | 'luton' | 'his';
   tech: string[];
 }
 
@@ -37,6 +37,10 @@ interface Website {
             </div>
             <div class="art" aria-hidden="true">
               @switch (app.id) {
+                @case ('ezbank') {
+                  <div class="card under"></div>
+                  <div class="card"><b></b><i></i><i></i></div>
+                }
                 @case ('heroes') {
                   <div class="phone back"><i></i><i></i><i></i><i></i></div>
                   <div class="phone"><img src="https://res.cloudinary.com/df9rcxvpg/image/upload/v1774437826/MMH-Background.png" width="483" height="469" loading="lazy" alt="" /></div>
@@ -98,6 +102,16 @@ interface Website {
     .app { display: flex; flex-direction: column; border-radius: 32px; overflow: hidden; color: var(--ink); }
     .app .copy { padding: clamp(24px, 3.4vw, 44px); }
     .heroes { grid-column: 1 / -1; flex-direction: row; background: var(--primary); color: var(--on-primary); }
+    .ezbank { grid-column: 1 / -1; flex-direction: row; background: var(--pop); }
+    .ezbank .copy { flex: 1.3; }
+    .ezbank .art { flex: 1; display: grid; place-items: center; margin: 0; padding: 48px 40px; }
+    .card { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; align-content: space-between; width: min(100%, 300px); aspect-ratio: 1.586; padding: 26px; border-radius: 22px; background: var(--ink); rotate: -6deg; translate: 0 14px; transition: rotate 0.5s var(--spring), translate 0.5s var(--spring); }
+    .under { background: var(--primary); rotate: 8deg; translate: 0 -14px; }
+    .card b { grid-column: 1 / -1; width: 46px; height: 34px; border-radius: 8px; background: var(--pop); }
+    .card i { height: 12px; border-radius: 6px; background: #fff; }
+    .card i:last-child { justify-self: end; width: 44px; background: var(--third); }
+    .ezbank:hover .card { rotate: -2deg; translate: 0 26px; }
+    .ezbank:hover .under { rotate: 12deg; translate: 0 -24px; }
     .luton { background: var(--third); }
     .his { background: var(--pop); }
     .points { display: grid; gap: 10px; margin: 22px 0 0; padding-inline-start: 20px; max-width: 56ch; }
@@ -130,7 +144,8 @@ interface Website {
     .links { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: auto; padding-block-start: 24px; }
 
     @media (max-width: 860px) {
-      .heroes { flex-direction: column; }
+      .heroes, .ezbank { flex-direction: column; }
+      .ezbank .art { padding-block: 24px 64px; }
       .heroes .art { flex: none; height: 380px; min-height: 0; }
       .phone { inset-inline-start: 42%; }
       .back { inset-inline-start: 6%; }
@@ -144,6 +159,7 @@ interface Website {
 })
 export class ProjectsComponent {
   readonly apps: App[] = [
+    { id: 'ezbank', tech: ['React Native', 'TypeScript', 'Jest'] },
     { id: 'heroes', tech: ['React Native', 'Expo', 'React'] },
     { id: 'luton', tech: ['React', 'React Native', 'Expo'] },
     { id: 'his', tech: ['React'] },

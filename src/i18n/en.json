@@ -32,6 +32,18 @@
     "code": "View code",
     "screenshot": "Screenshot of {{name}}",
     "items": {
+      "ezbank": {
+        "name": "EZBank",
+        "type": "Digital bank mobile app, QNBeyond Plus",
+        "date": "April 2026 to present",
+        "points": [
+          "Cards: applying for a credit card, changing its limit, freezing or canceling it, and creating statements.",
+          "Payments: sending and requesting money, topping up cards, and paying card balances.",
+          "Accounts: savings goals, transaction history with filters, and charts that show spending.",
+          "Sign-up and login screens, including quick login and recovering forgotten details.",
+          "Full Arabic and English support, with automated tests in Jest."
+        ]
+      },
       "heroes": {
         "name": "My Muslim Heroes",
         "type": "Mobile app and web dashboard",
